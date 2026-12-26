@@ -8,13 +8,16 @@ Coming from a **Bio-Maths** background, I've always been fascinated by both **hu
 
 ## 💡 Why I Created MEDI-BOT 2.0
 
-Many people search symptoms online or read blood test reports without understanding what the numbers mean, how different lab markers connect, or when a symptom actually needs urgent medical care.
+Not everyone can visit a doctor right away — whether because of **time, cost, distance, or limited access to healthcare**. Many people end up searching symptoms randomly online or staring at confusing lab reports, trying to figure out what might be going on with their health and whether they actually need to see a doctor.
 
-I wanted to try building a prototype that goes beyond a simple chatbot by focusing on:
-- **Patient safety first** — checking for emergency warning signs *before* doing routine symptom analysis.
-- **Structured clinical thinking** — organizing possible explanations, missing details, and questions to ask a real doctor instead of jumping to one guess.
-- **Clarity & honesty** — separating user-reported symptoms from lab findings, never inventing fake diagnostic percentages, and being transparent about what AI *cannot* do.
-- **Connecting biology & software** — turning concepts from medicine (differential diagnosis, biomarkers, drug interactions, preventive care) into a full-stack web application.
+I built **MEDI-BOT 2.0** to give people in that situation a calmer, smarter first step — helping them:
+- **Understand what might be going on** — organize symptoms into structured, plain-language possible explanations instead of scary random search results.
+- **Recognize emergencies early** — spot serious warning signs *first* so anyone who truly needs urgent medical care knows to go immediately (e.g., dialing `112` in India).
+- **Make sense of lab reports** — break down blood test values and show how multiple markers connect together.
+- **Stay honest & safe** — separate user-reported symptoms from lab findings, avoid fake diagnostic percentages, and clearly explain what still requires a real doctor's exam.
+- **Prepare for a real visit** — generate a neat Doctor Handoff Summary so that when they *do* see a clinician, they can share everything clearly.
+
+*(And for me personally, it was also a way to bridge what I love from my Bio-Maths background with what I'm now learning in CSE – AI & Machine Learning.)*
 
 ---
 
@@ -79,4 +82,73 @@ Includes an honest local-prototype security disclosure, live activity audit log,
 | **Frontend** | React 18, Vite, Tailwind CSS, Lucide Icons, Recharts |
 | **Backend** | Python, FastAPI, Uvicorn, Pydantic |
 | **Database** | SQLite *(local prototype persistence)* |
-| **Document 
+| **Document Parsing** | `pypdf` *(text extraction for PDF lab reports)* |
+
+---
+
+## 📁 Project Structure
+
+```text
+medibot-2.0/
+├── .gitignore
+├── README.md
+├── backend/
+│   ├── main.py                # FastAPI REST API + SPA static hosting (port 8000)
+│   ├── database.py            # SQLite schema, demo seed profile & audit log
+│   ├── clinical_knowledge.py  # Safety rules, 15 modes, differential, lab & med engines
+│   └── requirements.txt
+└── frontend/
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js         # Dev proxy (/api -> 127.0.0.1:8000)
+    └── src/
+        ├── App.jsx
+        ├── api.js
+        └── components/        # Dashboard, Consult, Differential, Labs/Imaging,
+                               # Meds, Record, Preventive, Handoff & Privacy views
+```
+
+---
+
+## 🚀 How to Run Locally
+
+```bash
+# 1. Clone this repository
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+cd YOUR-REPO-NAME
+
+# 2. Build the React frontend
+cd frontend
+npm install
+npm run build
+
+# 3. Install Python dependencies & start the full-stack server on port 8000
+cd ../backend
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+Open **`http://localhost:8000`** in your browser. FastAPI serves both the built React dashboard and all `/api/*` endpoints (and initializes an editable demo profile automatically).
+
+For live frontend hot-reload during development, run `uvicorn main:app --host 127.0.0.1 --port 8000 --reload` in terminal 1, and `cd frontend && npm run dev` in terminal 2 (`http://localhost:5173`).
+
+---
+
+## 🗺️ Future Roadmap
+
+- [x] **Phase 1:** Symptom intake, emergency detection & differential diagnosis
+- [x] **Phase 2:** PDF/TXT lab parsing, biomarker correlation & imaging report review
+- [x] **Phase 3:** 15 specialty modes, cross-specialty reasoning & medication safety
+- [x] **Phase 4:** Unified health record, longitudinal vitals charts & doctor handoff
+- [ ] **Phase 5:** Real AI/LLM integration, encrypted PostgreSQL backend, authentication, clinician review & regulatory/safety validation
+
+---
+
+## 🙋‍♀️ About the Author
+
+**P.S. Anu Darshini**  
+1st Year Engineering Student — B.E. CSE (AI & Machine Learning)  
+**St. Joseph's College of Engineering, Chennai**  
+*Background: Bio-Maths · Exploring the intersection of Healthcare, AI & Machine Learning*
+
+*Built with AI assistance as a learning & exploration project. Feedback, suggestions, and collaborations are always welcome!*
