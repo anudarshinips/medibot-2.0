@@ -1,52 +1,82 @@
-# MEDI-BOT 2.0 — Full-Stack Clinical Decision Support Prototype
+# 🩺 MEDI-BOT 2.0 — AI Medical Intelligence & Clinical Decision Support Prototype
 
-An educational, safety-first **Artificial Intelligence Medical Intelligence & Clinical Decision Support System** built with **React + Vite + Tailwind CSS + Recharts** and **Python FastAPI + SQLite**.
+Hi! I'm **P.S. Anu Darshini**, a **first-year engineering student** studying **CSE (Artificial Intelligence & Machine Learning)** at **St. Joseph's College of Engineering, Chennai**.
 
-> **Important Disclaimer:** This is a **prototype educational application**, NOT a licensed physician or certified medical device. It must NOT be used for real diagnosis, prescribing, emergency triage replacement, or storing sensitive identifiable PHI without production encryption, clinician oversight, and regulatory review (e.g., CDSCO requirements in India).
+Coming from a **Bio-Maths** background, I've always been fascinated by both **human biology/medicine** and **computer science**. As I began my journey into AI and Machine Learning, I wanted to challenge myself by building something that brings both of my interests together. **MEDI-BOT 2.0** is an educational project I built with the help of AI to explore how structured clinical reasoning and modern web software can make medical knowledge clearer, safer, and easier to navigate.
 
-## Features Implemented
+---
 
-- **Module 8 — Emergency Detection System (Highest Priority):** Screens every symptom submission for high-priority warning signs (chest pain/pressure, severe breathing difficulty, stroke FAST signs, anaphylaxis, unconsciousness/seizures, severe bleeding/acute abdomen, poisoning/overdose, self-harm crisis). Halts routine questioning and shows immediate safety instructions plus **India 112** and **Tele-MANAS 14416 / Kiran 1800-599-0019**.
-- **Modules 2, 3, 4, 12, 13 & 16 — 15 Consultation Modes & 8-Section Standard Response:** Dynamic intake linked to the patient profile, cross-specialty integration, differential diagnosis organized into *Common / Other Plausible / Must Not Miss* (zero fabricated probabilities), unanswered follow-up questions, urgency classification (`EMERGENCY`, `URGENT`, `ROUTINE`, `SELF-CARE`), and 10-point internal self-audit verification.
-- **Differential Diagnosis Comparison Matrix:** Side-by-side table comparing definitions, mechanisms, supporting reported info, non-fitting details, missing info, risk factors, and investigations.
-- **Module 5 + Biomarker Correlation Engine:** Upload text-based **PDF/TXT/CSV** reports (parsed via `pypdf` on FastAPI) or paste lab lines. Extracts 25+ biomarkers, respects supplied reference intervals, visualizes value position on reference-range bars, compares against prior stored results, and detects multi-marker clinical patterns (e.g., microcytic iron-deficiency anemia, HbA1c artifact caution with iron deficiency, hypothyroid axis, cardiometabolic cluster, renal filtration, systemic inflammation, liver enzyme elevation).
-- **Module 6 — Medical Imaging Assistance:** Honest file readability check + official radiology/ECG report keyword review — explicitly does NOT claim unvalidated tumor/fracture/cancer pixel detection.
-- **Module 7 — Medication & Pharmacology Safety:** Lookup cards, active-record allergy cross-checks (e.g., penicillin allergy vs amoxicillin), and pairwise drug/supplement interaction detection.
-- **Module 9 — Unified Patient Health Record & Longitudinal Tracking:** Editable profile (conditions, surgeries, medications, allergies, family history, reproductive relevance) and interactive Recharts longitudinal trend charts for Blood Pressure, Hemoglobin, Ferritin, TSH, HbA1c, Fasting Glucose, and Weight.
-- **Modules 10 & 11 — Preventive Health & Authoritative Evidence Bodies:** Personalized screenings, lifestyle pillars, and direct reference links to WHO, ICMR, NIH/MedlinePlus, CDC, NHS, and FDA/EMA.
-- **Doctor Handoff Report:** Printable / Export-Markdown consultation summary ready to bring to an actual physician.
-- **Module 15 — Privacy & Audit Log:** Honest local-prototype security disclosure, live audit log, demo reload, and full Delete All Data action.
+## 💡 Why I Created MEDI-BOT 2.0
 
-## Architecture
+Many people search symptoms online or read blood test reports without understanding what the numbers mean, how different lab markers connect, or when a symptom actually needs urgent medical care.
 
-```text
-medibot/
-├── backend/
-│   ├── main.py                # FastAPI REST API (/api/*)
-│   ├── database.py            # SQLite persistence + demo seed + audit log
-│   ├── clinical_knowledge.py  # Safety rules, 15 modes, differential, lab & med engines
-│   └── requirements.txt
-└── frontend/
-    ├── vite.config.js         # Proxies /api → http://127.0.0.1:8000 (relative browser URLs)
-    └── src/
-        ├── App.jsx
-        ├── api.js
-        └── components/        # Dashboard, Consult, Differential, Labs/Imaging, Meds, Record, Preventive, Handoff, Privacy
-```
+I wanted to try building a prototype that goes beyond a simple chatbot by focusing on:
+- **Patient safety first** — checking for emergency warning signs *before* doing routine symptom analysis.
+- **Structured clinical thinking** — organizing possible explanations, missing details, and questions to ask a real doctor instead of jumping to one guess.
+- **Clarity & honesty** — separating user-reported symptoms from lab findings, never inventing fake diagnostic percentages, and being transparent about what AI *cannot* do.
+- **Connecting biology & software** — turning concepts from medicine (differential diagnosis, biomarkers, drug interactions, preventive care) into a full-stack web application.
 
-## Running Locally
+---
 
-**Backend (FastAPI on port 8000):**
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-```
+## ⚠️ Important Safety Disclaimer
 
-**Frontend (Vite on port 5173):**
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:5173`.
+> **MEDI-BOT 2.0 is a student educational prototype built for learning and demonstration purposes.**
+> - It is **NOT** a licensed physician, medical device, or diagnostic tool.
+> - It uses structured local clinical rules (no live doctor verification) and **unencrypted local SQLite storage** — **do not enter real identifying patient health information (PHI)**.
+> - If you experience a medical emergency in India, **call `112` immediately** (or your local emergency number). For 24/7 free mental health crisis support in India, contact **Tele-MANAS (`14416` / `1-800-891-4416`)** or **Kiran (`1800-599-0019`)**.
+> - Before any real-world clinical deployment in India, projects like this require clinician oversight, encryption, prospective validation, and applicable **CDSCO / DPDP** regulatory compliance.
+
+---
+
+## ✨ Features of MEDI-BOT 2.0
+
+### 1. 🚨 Emergency Detection System *(Highest Priority)*
+Automatically scans symptom descriptions for critical warning signs before routine reasoning — including chest pain/pressure, severe breathing difficulty, stroke warning signs (facial drooping, weakness, slurred speech), anaphylaxis, seizures/unconsciousness, severe bleeding/acute abdomen, poisoning/overdose, and self-harm risk. Immediately pauses routine questioning, shows safety instructions, and surfaces **India `112`** and mental health helplines.
+
+### 2. 🧠 15 Specialized Consultation Modes & 8-Section Response
+Supports focused knowledge assistance modes (General Physician, Dermatology, Cardiology, Neurology, Endocrinology, Gynecology, Gastroenterology, Pulmonology, Hematology, Mental Health Support, Pediatrics, Emergency Triage, Medical Report Analysis, Medication Safety, and Preventive Health). Every non-emergency assessment produces:
+1. Understanding Your Symptoms
+2. Dynamic Follow-Up Questions (only unanswered details)
+3. Possible Medical Explanations (*Common*, *Other Plausible*, *Must Not Miss*)
+4. Clinical Reasoning & Cross-Specialty Integration
+5. Investigations a Clinician May Consider
+6. Urgency Assessment (`EMERGENCY`, `URGENT`, `ROUTINE`, `SELF-CARE`)
+7. Recommended Next Steps
+8. Medical Limitations + a **10-Point Internal Self-Audit Checklist**
+
+### 3. ⚖️ Differential Diagnosis Comparison Matrix
+Compares candidate conditions side by side — showing medical definitions, underlying mechanisms, supporting user-reported details, unreported/non-fitting clues, missing information, risk factors, and typical clinical workup — with **zero fabricated probabilities**.
+
+### 4. 🧪 Lab Report Parser & Biomarker Correlation Engine
+- Upload text-based **PDF, TXT, or CSV** reports (extracted via `pypdf` on FastAPI), paste raw lab lines, or explore 3 built-in sample panels.
+- Extracts 25+ biomarkers, respects supplied lab reference ranges, plots each value along a visual range bar, and compares against prior stored results.
+- Identifies **multi-marker patterns** instead of reading numbers in isolation — such as microcytic iron-deficiency anemia, HbA1c interpretation caution with iron deficiency, hypothyroid patterns, cardiometabolic clusters, inflammatory responses, kidney filtration signals, and liver enzyme patterns.
+
+### 5. 🖼️ Medical Imaging Report Assistance *(Honest Boundaries)*
+Checks file readability and highlights key terms from official radiology or ECG report text — while explicitly refusing to fabricate tumor, fracture, or cancer diagnoses from raw image pixels.
+
+### 6. 💊 Medication & Pharmacology Safety
+Provides structured drug cards (class, purpose, mechanism, common/serious effects, contraindications, pregnancy/breastfeeding notes, monitoring), **pairwise interaction checks**, and **allergy cross-checks** against the patient's Health Record (e.g., demo alerts for Levothyroxine + Iron spacing and Penicillin allergy vs. Amoxicillin).
+
+### 7. 📋 Unified Patient Health Record & Longitudinal Tracking
+Editable profile storing age, biological sex, reproductive/pregnancy relevance, conditions, surgeries, medications, allergies, and family history — paired with interactive **Recharts** trend charts for Blood Pressure, Hemoglobin, Ferritin, TSH, HbA1c, Fasting Glucose, and Weight.
+
+### 8. 🛡️ Preventive Health & Authoritative Evidence Bodies
+Age-, sex-, and history-aware screening checklists and everyday lifestyle pillars, linking directly to trusted public-health authorities: **WHO, ICMR, NIH/MedlinePlus, CDC, NHS, and FDA/EMA**.
+
+### 9. 📄 Doctor Handoff Report
+Generates a concise, consultation-ready summary combining profile, active symptoms, urgency status, abnormal labs, correlated patterns, medication flags, and questions to ask a doctor — with **Export Markdown** and **Print / Save PDF**.
+
+### 10. 🔒 Privacy & Audit Log
+Includes an honest local-prototype security disclosure, live activity audit log, **Reload Demo Data**, and **Delete All My Local Data** controls.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, Vite, Tailwind CSS, Lucide Icons, Recharts |
+| **Backend** | Python, FastAPI, Uvicorn, Pydantic |
+| **Database** | SQLite *(local prototype persistence)* |
+| **Document 
